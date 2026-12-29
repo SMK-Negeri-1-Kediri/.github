@@ -1,4 +1,4 @@
-blank_issues_enabled: true
+blank_issues_enabled: false
 contact_links:
   - name: Website SMK Negeri 1 Kediri
     url: https://smkn1kediri.sch.id/
@@ -6,3 +6,6 @@ contact_links:
   - name: Ruang diskusi organisasi
     url: https://github.com/SMK-Negeri-1-Kediri/discussions
     about: Diskusi dan tanya jawab komunitas
+  - name: Laporan keamanan atau pelanggaran kode etik (privat)
+    url: https://github.com/SMK-Negeri-1-Kediri/.github/blob/main/SECURITY.md
+    about: Jangan laporkan kerentanan atau data pribadi lewat issue publik; ikuti jalur privat di SECURITY.md

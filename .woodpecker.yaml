@@ -8,22 +8,41 @@ steps:
       - |
         set -eu
         gagal=0
-        for f in README.md profile/README.md LICENSE AGENTS.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md SUPPORT.md .github/PULL_REQUEST_TEMPLATE.md .github/ISSUE_TEMPLATE/bug_report.md .github/ISSUE_TEMPLATE/feature_request.md .github/ISSUE_TEMPLATE/audit.md .github/ISSUE_TEMPLATE/config.yml .gitignore .gitattributes; do
+        berkas="README.md profile/README.md LICENSE AGENTS.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md SUPPORT.md .github/PULL_REQUEST_TEMPLATE.md .github/ISSUE_TEMPLATE/bug_report.md .github/ISSUE_TEMPLATE/feature_request.md .github/ISSUE_TEMPLATE/audit.md .github/ISSUE_TEMPLATE/config.yml .gitignore .gitattributes .woodpecker.yaml"
+        for f in $berkas; do
           if [ ! -s "$f" ]; then echo "HILANG/KOSONG: $f"; gagal=1; fi
+          if [ -s "$f" ] && [ -n "$(tail -c 1 "$f")" ]; then echo "TANPA NEWLINE AKHIR: $f"; gagal=1; fi
         done
         if grep -q "Here are some ideas to get you started" profile/README.md; then
           echo "PLACEHOLDER template bawaan GitHub masih ada di profile/README.md"; gagal=1
         fi
-        for md in README.md profile/README.md CONTRIBUTING.md SECURITY.md SUPPORT.md CODE_OF_CONDUCT.md AGENTS.md; do
-          dir=$(dirname "$md")
-          for target in $(grep -o ']([^)]*)' "$md" | sed 's/^](//; s/)$//' | grep -v '^https\?://' | grep -v '^mailto:' | grep -v '^#' || true); do
-            path=${target%%#*}
-            [ -z "$path" ] && continue
-            if [ ! -e "$dir/$path" ]; then echo "TAUTAN RUSAK: $md -> $target"; gagal=1; fi
+        if ! grep -q "^MIT License" LICENSE || ! grep -q "^Copyright" LICENSE; then
+          echo "LICENSE tidak memuat teks MIT/copyright yang diharapkan"; gagal=1
+        fi
+        if [ -d .github/workflows ]; then
+          echo "DIREKTORI .github/workflows ADA: CI hanya Woodpecker, GitHub Actions dimatikan"; gagal=1
+        fi
+        for t in .github/ISSUE_TEMPLATE/bug_report.md .github/ISSUE_TEMPLATE/feature_request.md .github/ISSUE_TEMPLATE/audit.md; do
+          for kunci in "^name:" "^about:" "^labels:"; do
+            if ! grep -q "$kunci" "$t"; then echo "FRONTMATTER $kunci HILANG: $t"; gagal=1; fi
           done
         done
-        for f in README.md profile/README.md LICENSE AGENTS.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md SUPPORT.md .woodpecker.yaml .gitignore .gitattributes; do
-          if [ -n "$(tail -c 1 "$f")" ]; then echo "TANPA NEWLINE AKHIR: $f"; gagal=1; fi
+        if ! grep -q "^blank_issues_enabled:" .github/ISSUE_TEMPLATE/config.yml; then
+          echo "blank_issues_enabled HILANG: .github/ISSUE_TEMPLATE/config.yml"; gagal=1
+        fi
+        for md in README.md profile/README.md CONTRIBUTING.md SECURITY.md SUPPORT.md CODE_OF_CONDUCT.md AGENTS.md .github/PULL_REQUEST_TEMPLATE.md .github/ISSUE_TEMPLATE/bug_report.md .github/ISSUE_TEMPLATE/feature_request.md .github/ISSUE_TEMPLATE/audit.md; do
+          dir=$(dirname "$md")
+          grep -oE '\]\((<[^>]+>|[^)[:space:]]+)([[:space:]]+"[^"]*")?\)' "$md" > /tmp/tautan.txt || true
+          while IFS= read -r mentah; do
+            target=$(printf '%s' "$mentah" | sed -e 's/^](//' -e 's/)$//' -e 's/[[:space:]]\+"[^"]*"$//' -e 's/^<//' -e 's/>$//')
+            case "$target" in
+              http://*|https://*|mailto:*|'#'*|'') continue ;;
+            esac
+            path=${target%%#*}
+            path=$(printf '%s' "$path" | sed 's/%20/ /g')
+            [ -z "$path" ] && continue
+            if [ ! -e "$dir/$path" ]; then echo "TAUTAN RUSAK: $md -> $target"; gagal=1; fi
+          done < /tmp/tautan.txt
         done
         [ "$gagal" -eq 0 ] && echo "cek dokumen ok"
         exit "$gagal"

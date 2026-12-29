@@ -2,6 +2,7 @@
 name: Laporan bug
 about: Laporkan perilaku yang salah atau rusak
 labels: bug
+title: "[Bug] "
 ---
 
 ## Ringkasan masalah

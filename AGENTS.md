@@ -36,7 +36,11 @@ Panduan untuk agen AI dan pengelola manusia repo khusus organisasi ini.
 
 ## Pemeriksaan sebelum commit
 
-Pipeline Woodpecker memeriksa berkas wajib, ketiadaan placeholder
-template bawaan GitHub di profil, tautan relatif Markdown, dan
-newline akhir. Jalankan pemeriksaan yang sama secara lokal bila
-mengubah dokumen.
+Pipeline Woodpecker memeriksa berkas wajib (termasuk template dan
+config), ketiadaan placeholder template bawaan GitHub di profil,
+isi LICENSE, ketiadaan `.github/workflows/`, frontmatter template
+issue, tautan relatif Markdown (termasuk bentuk `<...>` dan
+berjudul), dan newline akhir semua berkas wajib. Batasannya:
+tautan gaya referensi dan anchor internal tidak diverifikasi, dan
+tautan eksternal tidak dicek. Jalankan pemeriksaan yang sama
+secara lokal bila mengubah dokumen.

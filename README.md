@@ -33,8 +33,8 @@ Repo khusus organisasi GitHub **SMK Negeri 1 Kediri**
 
 ## Kontak
 
-- Website: https://smkn1kediri.sch.id/
-- Email: tkj@smkn1kediri.sch.id
+- [Website resmi](https://smkn1kediri.sch.id/)
+- Email: [tkj@smkn1kediri.sch.id](mailto:tkj@smkn1kediri.sch.id)
 
 ## Lisensi
 

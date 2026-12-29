@@ -20,10 +20,18 @@ dan masyarakat umum.
 - Spam, promosi yang tidak relevan, atau tautan berbahaya.
 - Menyamar sebagai orang lain atau pihak sekolah.
 
+## Cakupan
+
+Kode etik ini berlaku di semua ruang organisasi: issue, pull
+request, diskusi, dan kanal komunitas resmi organisasi.
+
 ## Penegakan
 
 Pengelola organisasi dapat menyunting/menghapus konten, menutup
 issue, dan membatasi akses peserta yang melanggar kode etik ini.
 Laporkan pelanggaran kepada pengelola organisasi melalui email
 publik organisasi: tkj@smkn1kediri.sch.id. Laporan ditangani secara
-rahasia sejauh memungkinkan.
+rahasia sejauh memungkinkan. Pelapor yang beritikad baik tidak
+boleh dibalas atau dirugikan karena laporannya. Bila laporan
+menyangkut pengelola sendiri, mintalah laporan ditangani pengelola
+lain yang tidak terlibat.

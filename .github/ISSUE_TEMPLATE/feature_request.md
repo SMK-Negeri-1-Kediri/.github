@@ -2,6 +2,7 @@
 name: Usulan fitur
 about: Usulkan kemampuan atau perbaikan baru
 labels: enhancement
+title: "[Fitur] "
 ---
 
 ## Masalah/kebutuhan
@@ -16,7 +17,7 @@ labels: enhancement
 
 <!-- Cara lain yang sudah dicoba/dipikir, dan kenapa kurang cocok -->
 
-## Bukti/konteks
+## Bukti/konteks (wajib)
 
-<!-- Tautan, contoh pemakaian, atau data pendukung.
+<!-- Wajib: tautan, contoh pemakaian, atau data pendukung.
      JANGAN cantumkan secret, password, NISN, atau data pribadi siswa/guru. -->

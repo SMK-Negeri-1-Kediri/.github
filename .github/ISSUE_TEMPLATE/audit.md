@@ -2,6 +2,7 @@
 name: Audit
 about: Temuan audit berkala (identitas, keamanan, dependensi, CI, dokumentasi)
 labels: documentation
+title: "[Audit] "
 ---
 
 ## Temuan
