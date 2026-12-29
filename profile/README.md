@@ -1,12 +1,14 @@
-## Hi there 👋
+# SMK Negeri 1 Kediri
 
-<!--
+_We make you shine._
 
-**Here are some ideas to get you started:**
+Selamat datang di organisasi GitHub SMK Negeri 1 Kediri, Indonesia.
+Di sini kami membagikan proyek dan karya terbuka dari lingkungan sekolah.
 
-🙋‍♀️ A short introduction - what is your organization all about?
-🌈 Contribution guidelines - how can the community get involved?
-👩‍💻 Useful resources - where can the community find your docs? Is there anything else the community should know?
-🍿 Fun facts - what does your team eat for breakfast?
-🧙 Remember, you can do mighty things with the power of [Markdown](https://docs.github.com/github/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
--->
+## Tautan
+
+- Website: https://smkn1kediri.sch.id/
+- Email: tkj@smkn1kediri.sch.id
+- Ruang diskusi: https://github.com/SMK-Negeri-1-Kediri/discussions
+
+Silakan jelajahi repositori publik kami di tab **Repositories**.

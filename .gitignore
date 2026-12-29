@@ -1,0 +1,9 @@
+# Berkas OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+*~
+
+# Rahasia lokal — jangan pernah ter-commit
+.env
+.env.*

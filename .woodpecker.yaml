@@ -1,6 +1,29 @@
+when:
+  - event: [push, pull_request]
+
 steps:
-  - name: smoke
+  - name: cek-dokumen
     image: alpine:3.20
     commands:
-      - echo "local CI smoke ok"
-      - ls -la
+      - |
+        set -eu
+        gagal=0
+        for f in README.md profile/README.md LICENSE AGENTS.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md SUPPORT.md .github/PULL_REQUEST_TEMPLATE.md .github/ISSUE_TEMPLATE/bug_report.md .github/ISSUE_TEMPLATE/feature_request.md .github/ISSUE_TEMPLATE/audit.md .github/ISSUE_TEMPLATE/config.yml .gitignore .gitattributes; do
+          if [ ! -s "$f" ]; then echo "HILANG/KOSONG: $f"; gagal=1; fi
+        done
+        if grep -q "Here are some ideas to get you started" profile/README.md; then
+          echo "PLACEHOLDER template bawaan GitHub masih ada di profile/README.md"; gagal=1
+        fi
+        for md in README.md profile/README.md CONTRIBUTING.md SECURITY.md SUPPORT.md CODE_OF_CONDUCT.md AGENTS.md; do
+          dir=$(dirname "$md")
+          for target in $(grep -o ']([^)]*)' "$md" | sed 's/^](//; s/)$//' | grep -v '^https\?://' | grep -v '^mailto:' | grep -v '^#' || true); do
+            path=${target%%#*}
+            [ -z "$path" ] && continue
+            if [ ! -e "$dir/$path" ]; then echo "TAUTAN RUSAK: $md -> $target"; gagal=1; fi
+          done
+        done
+        for f in README.md profile/README.md LICENSE AGENTS.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md SUPPORT.md .woodpecker.yaml .gitignore .gitattributes; do
+          if [ -n "$(tail -c 1 "$f")" ]; then echo "TANPA NEWLINE AKHIR: $f"; gagal=1; fi
+        done
+        [ "$gagal" -eq 0 ] && echo "cek dokumen ok"
+        exit "$gagal"

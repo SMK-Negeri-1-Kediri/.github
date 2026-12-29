@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Website SMK Negeri 1 Kediri
+    url: https://smkn1kediri.sch.id/
+    about: Pertanyaan umum tentang sekolah
+  - name: Ruang diskusi organisasi
+    url: https://github.com/SMK-Negeri-1-Kediri/discussions
+    about: Diskusi dan tanya jawab komunitas
